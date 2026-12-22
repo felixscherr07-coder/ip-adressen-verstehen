@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ein Schulprojekt über Internet, IP-Adressen und Datenschutz.">
+  <title>IP-Adressen verstehen</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      margin: 0;
+      padding: 30px 15px;
+    }
+    main {
+      max-width: 650px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px #0001;
+    }
+    h1 { color: #2563eb; }
+    button {
+      background: #2563eb;
+      color: white;
+      border: 0;
+      padding: 13px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eff6ff;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+      min-height: 1.25em;
+    }
+    footer {
+      margin-top: 25px;
+      color: #64748b;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>IP-Adressen verstehen</h1>
+    <p>Ein Schulprojekt über Internet, IP-Adressen und Datenschutz.</p>
+
+    <h2>Was ist eine IP-Adresse?</h2>
+    <p>Eine IP-Adresse ist eine Kennung, über die Geräte im Internet miteinander kommunizieren können.</p>
+
+    <h2>Eigene IP-Adresse testen</h2>
+    <p>Mit deiner Zustimmung kannst du deine öffentliche IP-Adresse anzeigen lassen.</p>
+    <p>Beim Abruf wird deine IP-Adresse an den Dienst ipify.org übermittelt.</p>
+
+    <button id="show-ip" type="button">Meine IP anzeigen</button>
+    <div id="result" role="status" aria-live="polite"></div>
+
+    <footer>Die angezeigte IP-Adresse kann sich ändern und ist nicht unbedingt die Adresse deines einzelnen Geräts.</footer>
+  </main>
+  <script>
+    const button = document.getElementById('show-ip');
+    const result = document.getElementById('result');
+
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      result.textContent = 'IP-Adresse wird abgefragt …';
+      try {
+        const response = await fetch('https://api.ipify.org?format=json');
+        if (!response.ok) throw new Error('Die Anfrage ist fehlgeschlagen.');
+        const data = await response.json();
+        if (typeof data.ip !== 'string' || !data.ip) throw new Error('Keine IP-Adresse erhalten.');
+        result.textContent = `Deine öffentliche IP-Adresse: ${data.ip}`;
+      } catch {
+        result.textContent = 'Die IP-Adresse konnte nicht abgefragt werden. Bitte prüfe deine Internetverbindung und versuche es erneut.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
